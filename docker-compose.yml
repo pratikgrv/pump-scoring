@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  # ─── Infrastructure ────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: pumpscoring
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  # ─── Service 2: Inference (start before state_manager) ────────────────────
+  inference:
+    build: ./services/inference
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./ml/models:/app/models:ro
+    environment:
+      MODELS_DIR: /app/models
+
+  # ─── Service 1: State Manager ─────────────────────────────────────────────
+  state_manager:
+    build: ./services/state_manager
+    restart: unless-stopped
+    depends_on:
+      - inference
+    volumes:
+      - wallet_db_data:/app/data
+    environment:
+      PUMPAPI_WS_URL: ${PUMPAPI_WS_URL}
+      NEXT_API_URL: ${NEXT_API_URL}
+      INGEST_SECRET: ${INGEST_SECRET}
+      INFERENCE_URL: http://inference:8001/predict
+      SQLITE_DB_PATH: /app/data/wallet_profiles.db
+
+volumes:
+  postgres_data:
+  wallet_db_data:

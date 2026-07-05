@@ -1,0 +1,24 @@
+{
+  "name": "@pump-scoring/extractor",
+  "version": "1.0.0",
+  "description": "Offline JSONL event stream extractor that builds the ML training dataset",
+  "scripts": {
+    "extract": "ts-node src/extractor.ts",
+    "top": "ts-node src/top_tokens.ts",
+    "verify": "ts-node test/verify_token.ts",
+    "group": "ts-node src/group_snapshots.ts",
+    "inspect": "ts-node src/inspect_token.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "fzstd": "^0.1.1",
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "@types/ws": "^8.18.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9"
+  }
+}

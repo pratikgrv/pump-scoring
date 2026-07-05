@@ -1,0 +1,4 @@
+# Retraining service (Service 4) — placeholder
+# Will be implemented once the prediction DB has enough labeled rows.
+# Planned: daily auto-labeler (checks on-chain graduation status),
+#          weekly XGBoost retrain with new labeled data.

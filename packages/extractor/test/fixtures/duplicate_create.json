@@ -1,0 +1,61 @@
+{
+  "scenario": "Two create events for the same mint — second must be silently ignored, state unchanged",
+  "expect": {
+    "snapshotTriggers": ["time_1m"],
+    "snapshotCount": 1,
+    "firstSnapshot": {
+      "creation_block": 1000
+    }
+  },
+  "events": [
+    {
+      "txType": "create",
+      "mint": "DUP_CREATE_TOKEN_MINT_999999999999999999999",
+      "pool": "pump",
+      "name": "Original Token",
+      "symbol": "ORIG",
+      "timestamp": 1000000,
+      "block": 1000,
+      "price": 0.000000028,
+      "marketCapSol": 28,
+      "supply": 1000000000,
+      "decimals": 6,
+      "initialBuy": 5000000,
+      "solAmount": 0.14,
+      "mayhemMode": false,
+      "vSolInBondingCurve": 30.14,
+      "txSigner": "DUP_CREATOR_999999999999999999999999999"
+    },
+    {
+      "txType": "create",
+      "mint": "DUP_CREATE_TOKEN_MINT_999999999999999999999",
+      "pool": "pump",
+      "name": "Fake Duplicate",
+      "symbol": "FAKE",
+      "timestamp": 1005000,
+      "block": 9999,
+      "price": 0.000000099,
+      "marketCapSol": 99,
+      "supply": 1000000000,
+      "decimals": 6,
+      "initialBuy": 0,
+      "solAmount": 0,
+      "mayhemMode": false,
+      "vSolInBondingCurve": 30,
+      "txSigner": "DUP_ATTACKER_999999999999999999999999999"
+    },
+    {
+      "txType": "buy",
+      "mint": "DUP_CREATE_TOKEN_MINT_999999999999999999999",
+      "pool": "pump",
+      "timestamp": 1061000,
+      "block": 1010,
+      "txSigner": "DUP_BUYER_999999999999999999999999999999",
+      "tokenAmount": 5000000,
+      "solAmount": 0.15,
+      "price": 0.000000029,
+      "marketCapSol": 29,
+      "vSolInBondingCurve": 31
+    }
+  ]
+}

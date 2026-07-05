@@ -1,0 +1,4 @@
+# Sentiment service (Service 3) — placeholder
+# Will be implemented once Services 1 & 2 are running.
+# Planned: scrape Twitter/X, Telegram for token mentions,
+#          score them with VADER/HuggingFace NLP, cache in Redis.

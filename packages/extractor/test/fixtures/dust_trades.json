@@ -1,0 +1,79 @@
+{
+  "scenario": "All trades are dust (<0.005 SOL). evaluateTriggers is never called so ZERO snapshots fire.",
+  "expect": {
+    "snapshotCount": 0,
+    "evicted": false
+  },
+  "events": [
+    {
+      "txType": "create",
+      "mint": "DUST_TOKEN_MINT_666666666666666666666666",
+      "pool": "pump",
+      "name": "Dust Token",
+      "symbol": "DUST",
+      "timestamp": 1000000,
+      "block": 700,
+      "price": 0.000000028,
+      "marketCapSol": 28,
+      "supply": 1000000000,
+      "decimals": 6,
+      "initialBuy": 0,
+      "solAmount": 0,
+      "mayhemMode": false,
+      "vSolInBondingCurve": 30,
+      "txSigner": "DUST_CREATOR_666666666666666666666666666"
+    },
+    {
+      "txType": "buy",
+      "mint": "DUST_TOKEN_MINT_666666666666666666666666",
+      "pool": "pump",
+      "timestamp": 1010000,
+      "block": 701,
+      "txSigner": "DUST_BUYER_A_66666666666666666666666666",
+      "tokenAmount": 142857,
+      "solAmount": 0.004,
+      "price": 0.000000028,
+      "marketCapSol": 28.004,
+      "vSolInBondingCurve": 30.004
+    },
+    {
+      "txType": "buy",
+      "mint": "DUST_TOKEN_MINT_666666666666666666666666",
+      "pool": "pump",
+      "timestamp": 1020000,
+      "block": 702,
+      "txSigner": "DUST_BUYER_B_66666666666666666666666666",
+      "tokenAmount": 35714,
+      "solAmount": 0.001,
+      "price": 0.000000028,
+      "marketCapSol": 28.005,
+      "vSolInBondingCurve": 30.005
+    },
+    {
+      "txType": "buy",
+      "mint": "DUST_TOKEN_MINT_666666666666666666666666",
+      "pool": "pump",
+      "timestamp": 1061000,
+      "block": 710,
+      "txSigner": "DUST_BUYER_C_66666666666666666666666666",
+      "tokenAmount": 35714,
+      "solAmount": 0.001,
+      "price": 0.000000028,
+      "marketCapSol": 28.006,
+      "vSolInBondingCurve": 30.006
+    },
+    {
+      "txType": "buy",
+      "mint": "DUST_TOKEN_MINT_666666666666666666666666",
+      "pool": "pump",
+      "timestamp": 1301000,
+      "block": 720,
+      "txSigner": "DUST_BUYER_D_66666666666666666666666666",
+      "tokenAmount": 35714,
+      "solAmount": 0.001,
+      "price": 0.000000028,
+      "marketCapSol": 28.007,
+      "vSolInBondingCurve": 30.007
+    }
+  ]
+}

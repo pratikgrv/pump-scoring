@@ -1,0 +1,93 @@
+{
+  "scenario": "Token created, 3 tiny trades (0.04 SOL total), silence, then a late event evicts it",
+  "expect": {
+    "snapshotTriggers": ["time_1m", "time_5m", "time_15m"],
+    "evicted": true,
+    "snapshotCount": 3
+  },
+  "events": [
+    {
+      "txType": "create",
+      "mint": "DEAD_TOKEN_MINT_111111111111111111111111111",
+      "pool": "pump",
+      "name": "Dead Token",
+      "symbol": "DEAD",
+      "timestamp": 1000000,
+      "block": 100,
+      "price": 0.000000028,
+      "marketCapSol": 28,
+      "supply": 1000000000,
+      "decimals": 6,
+      "initialBuy": 0,
+      "solAmount": 0,
+      "mayhemMode": false,
+      "vSolInBondingCurve": 30,
+      "txSigner": "CREATOR_WALLET_111111111111111111111111"
+    },
+    {
+      "txType": "buy",
+      "mint": "DEAD_TOKEN_MINT_111111111111111111111111111",
+      "pool": "pump",
+      "timestamp": 1010000,
+      "block": 101,
+      "txSigner": "WALLET_A_111111111111111111111111111111111",
+      "tokenAmount": 357143,
+      "solAmount": 0.01,
+      "price": 0.000000028,
+      "marketCapSol": 28.01,
+      "vSolInBondingCurve": 30.01
+    },
+    {
+      "txType": "buy",
+      "mint": "DEAD_TOKEN_MINT_111111111111111111111111111",
+      "pool": "pump",
+      "timestamp": 1020000,
+      "block": 102,
+      "txSigner": "WALLET_B_111111111111111111111111111111111",
+      "tokenAmount": 714286,
+      "solAmount": 0.02,
+      "price": 0.000000028,
+      "marketCapSol": 28.03,
+      "vSolInBondingCurve": 30.03
+    },
+    {
+      "txType": "sell",
+      "mint": "DEAD_TOKEN_MINT_111111111111111111111111111",
+      "pool": "pump",
+      "timestamp": 1030000,
+      "block": 103,
+      "txSigner": "WALLET_A_111111111111111111111111111111111",
+      "tokenAmount": 200000,
+      "solAmount": 0.01,
+      "price": 0.000000028,
+      "marketCapSol": 28.02,
+      "vSolInBondingCurve": 30.02
+    },
+    {
+      "txType": "buy",
+      "mint": "DEAD_TOKEN_MINT_111111111111111111111111111",
+      "pool": "pump",
+      "timestamp": 1070000,
+      "block": 110,
+      "txSigner": "WALLET_C_111111111111111111111111111111111",
+      "tokenAmount": 357143,
+      "solAmount": 0.01,
+      "price": 0.000000028,
+      "marketCapSol": 28.03,
+      "vSolInBondingCurve": 30.03
+    },
+    {
+      "txType": "buy",
+      "mint": "DEAD_TOKEN_MINT_111111111111111111111111111",
+      "pool": "pump",
+      "timestamp": 4601000,
+      "block": 999,
+      "txSigner": "WALLET_D_111111111111111111111111111111111",
+      "tokenAmount": 357143,
+      "solAmount": 0.005,
+      "price": 0.000000028,
+      "marketCapSol": 28.035,
+      "vSolInBondingCurve": 30.035
+    }
+  ]
+}

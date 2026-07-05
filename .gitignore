@@ -1,0 +1,50 @@
+# Environment
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.production.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+*.sqlite
+*.db
+*.db-wal
+*.db-shm
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+.prettiercache
+.eslintcache
+
+# ML artifacts (large files — store in Drive or S3)
+ml/datasets/
+ml/models/*.json
+snapshots_dataset.jsonl
+*.jsonl
+
+# Tools & Caches
+.agents/
+.fallow/
+test/output/
+
+# Docker
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

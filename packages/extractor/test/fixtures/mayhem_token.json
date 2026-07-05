@@ -1,0 +1,42 @@
+{
+  "scenario": "mayhemMode:true token must be completely ignored — zero snapshots, zero activeTokens",
+  "expect": {
+    "snapshotTriggers": [],
+    "snapshotCount": 0,
+    "evicted": false,
+    "activeTokensCount": 0
+  },
+  "events": [
+    {
+      "txType": "create",
+      "mint": "MAYHEM_TOKEN_MINT_33333333333333333333333",
+      "pool": "pump",
+      "name": "Mayhem Token",
+      "symbol": "MAYH",
+      "timestamp": 1000000,
+      "block": 400,
+      "price": 0.000000014,
+      "marketCapSol": 28000,
+      "supply": 2000000000,
+      "decimals": 6,
+      "initialBuy": 20000000,
+      "solAmount": 0.28,
+      "mayhemMode": true,
+      "vSolInBondingCurve": 2000.28,
+      "txSigner": "MAYHEM_CREATOR_33333333333333333333333333"
+    },
+    {
+      "txType": "buy",
+      "mint": "MAYHEM_TOKEN_MINT_33333333333333333333333",
+      "pool": "pump",
+      "timestamp": 1061000,
+      "block": 410,
+      "txSigner": "MAYHEM_BUYER_33333333333333333333333333333",
+      "tokenAmount": 5000000,
+      "solAmount": 0.15,
+      "price": 0.000000014,
+      "marketCapSol": 28000.15,
+      "vSolInBondingCurve": 2000.43
+    }
+  ]
+}

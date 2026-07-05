@@ -1,0 +1,36 @@
+{
+  "scenario": "Buy arrives before create event — must be silently dropped, no state built",
+  "expect": {
+    "snapshotTriggers": [],
+    "snapshotCount": 0,
+    "activeTokensCount": 0
+  },
+  "events": [
+    {
+      "txType": "buy",
+      "mint": "NO_CREATE_TOKEN_MINT_55555555555555555555",
+      "pool": "pump",
+      "timestamp": 999000,
+      "block": 600,
+      "txSigner": "ORPHAN_BUYER_5555555555555555555555555555",
+      "tokenAmount": 10000000,
+      "solAmount": 0.30,
+      "price": 0.000000030,
+      "marketCapSol": 30,
+      "vSolInBondingCurve": 32
+    },
+    {
+      "txType": "buy",
+      "mint": "NO_CREATE_TOKEN_MINT_55555555555555555555",
+      "pool": "pump",
+      "timestamp": 1010000,
+      "block": 601,
+      "txSigner": "ORPHAN_BUYER_5555555555555555555555555556",
+      "tokenAmount": 5000000,
+      "solAmount": 0.15,
+      "price": 0.000000031,
+      "marketCapSol": 31,
+      "vSolInBondingCurve": 32.15
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "scenario": "Wallet buys, then transfers tokens to 3 sub-wallets. Receivers show received_via_transfer=true in top_holders.",
+  "expect": {
+    "snapshotTriggers": ["time_1m"],
+    "snapshotCount": 1,
+    "firstSnapshot": {
+      "senderTransferredOut": true,
+      "receiversViaTransfer": true
+    }
+  },
+  "events": [
+    {
+      "txType": "create",
+      "mint": "SPLIT_TOKEN_MINT_77777777777777777777777",
+      "pool": "pump",
+      "name": "Split Token",
+      "symbol": "SPLT",
+      "timestamp": 1000000,
+      "block": 800,
+      "price": 0.000000028,
+      "marketCapSol": 28,
+      "supply": 1000000000,
+      "decimals": 6,
+      "initialBuy": 0,
+      "solAmount": 0,
+      "mayhemMode": false,
+      "vSolInBondingCurve": 30,
+      "txSigner": "SPLIT_CREATOR_77777777777777777777777777"
+    },
+    {
+      "txType": "buy",
+      "mint": "SPLIT_TOKEN_MINT_77777777777777777777777",
+      "pool": "pump",
+      "timestamp": 1005000,
+      "block": 801,
+      "txSigner": "SPLITTER_WALLET_7777777777777777777777777",
+      "tokenAmount": 100000000,
+      "solAmount": 3.0,
+      "price": 0.000000030,
+      "marketCapSol": 30,
+      "vSolInBondingCurve": 33
+    },
+    {
+      "txType": "transfer",
+      "timestamp": 1010000,
+      "block": 802,
+      "transfers": [
+        {
+          "from": "SPLITTER_WALLET_7777777777777777777777777",
+          "to": "SUB_WALLET_A_777777777777777777777777777",
+          "amount": 30000000,
+          "isSolana": false,
+          "mint": "SPLIT_TOKEN_MINT_77777777777777777777777"
+        }
+      ]
+    },
+    {
+      "txType": "transfer",
+      "timestamp": 1010500,
+      "block": 803,
+      "transfers": [
+        {
+          "from": "SPLITTER_WALLET_7777777777777777777777777",
+          "to": "SUB_WALLET_B_777777777777777777777777777",
+          "amount": 30000000,
+          "isSolana": false,
+          "mint": "SPLIT_TOKEN_MINT_77777777777777777777777"
+        }
+      ]
+    },
+    {
+      "txType": "transfer",
+      "timestamp": 1011000,
+      "block": 804,
+      "transfers": [
+        {
+          "from": "SPLITTER_WALLET_7777777777777777777777777",
+          "to": "SUB_WALLET_C_777777777777777777777777777",
+          "amount": 30000000,
+          "isSolana": false,
+          "mint": "SPLIT_TOKEN_MINT_77777777777777777777777"
+        }
+      ]
+    },
+    {
+      "txType": "buy",
+      "mint": "SPLIT_TOKEN_MINT_77777777777777777777777",
+      "pool": "pump",
+      "timestamp": 1061000,
+      "block": 820,
+      "txSigner": "NORMAL_BUYER_7777777777777777777777777777",
+      "tokenAmount": 5000000,
+      "solAmount": 0.15,
+      "price": 0.000000031,
+      "marketCapSol": 31,
+      "vSolInBondingCurve": 33.15
+    }
+  ]
+}

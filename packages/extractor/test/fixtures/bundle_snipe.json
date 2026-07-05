@@ -1,0 +1,109 @@
+{
+  "scenario": "Creator + 5 wallets snipe in same 3ms bundle. All 6 must be marked bundled=true.",
+  "expect": {
+    "snapshotTriggers": ["time_1m"],
+    "snapshotCount": 1,
+    "firstSnapshot": {
+      "first_70_completed": false,
+      "bundledWallets": 6
+    }
+  },
+  "events": [
+    {
+      "txType": "create",
+      "mint": "BUNDLE_TOKEN_MINT_44444444444444444444444",
+      "pool": "pump",
+      "name": "Bundle Token",
+      "symbol": "BNDL",
+      "timestamp": 1000000,
+      "block": 500,
+      "price": 0.000000028,
+      "marketCapSol": 28,
+      "supply": 1000000000,
+      "decimals": 6,
+      "initialBuy": 50000000,
+      "solAmount": 1.4,
+      "mayhemMode": false,
+      "vSolInBondingCurve": 31.4,
+      "txSigner": "BUNDLE_CREATOR_4444444444444444444444444"
+    },
+    {
+      "txType": "buy",
+      "mint": "BUNDLE_TOKEN_MINT_44444444444444444444444",
+      "pool": "pump",
+      "timestamp": 1000000,
+      "block": 500,
+      "txSigner": "BUNDLE_WALLET_A_444444444444444444444444",
+      "tokenAmount": 30000000,
+      "solAmount": 0.9,
+      "price": 0.000000030,
+      "marketCapSol": 30,
+      "vSolInBondingCurve": 32.3
+    },
+    {
+      "txType": "buy",
+      "mint": "BUNDLE_TOKEN_MINT_44444444444444444444444",
+      "pool": "pump",
+      "timestamp": 1000001,
+      "block": 500,
+      "txSigner": "BUNDLE_WALLET_B_444444444444444444444444",
+      "tokenAmount": 25000000,
+      "solAmount": 0.75,
+      "price": 0.000000031,
+      "marketCapSol": 31,
+      "vSolInBondingCurve": 33.05
+    },
+    {
+      "txType": "buy",
+      "mint": "BUNDLE_TOKEN_MINT_44444444444444444444444",
+      "pool": "pump",
+      "timestamp": 1000002,
+      "block": 500,
+      "txSigner": "BUNDLE_WALLET_C_444444444444444444444444",
+      "tokenAmount": 20000000,
+      "solAmount": 0.62,
+      "price": 0.000000032,
+      "marketCapSol": 32,
+      "vSolInBondingCurve": 33.67
+    },
+    {
+      "txType": "buy",
+      "mint": "BUNDLE_TOKEN_MINT_44444444444444444444444",
+      "pool": "pump",
+      "timestamp": 1000003,
+      "block": 500,
+      "txSigner": "BUNDLE_WALLET_D_444444444444444444444444",
+      "tokenAmount": 15000000,
+      "solAmount": 0.48,
+      "price": 0.000000033,
+      "marketCapSol": 33,
+      "vSolInBondingCurve": 34.15
+    },
+    {
+      "txType": "buy",
+      "mint": "BUNDLE_TOKEN_MINT_44444444444444444444444",
+      "pool": "pump",
+      "timestamp": 1000004,
+      "block": 500,
+      "txSigner": "BUNDLE_WALLET_E_444444444444444444444444",
+      "tokenAmount": 10000000,
+      "solAmount": 0.33,
+      "price": 0.000000034,
+      "marketCapSol": 34,
+      "vSolInBondingCurve": 34.48
+    },
+    {
+      "txType": "buy",
+      "mint": "BUNDLE_TOKEN_MINT_44444444444444444444444",
+      "pool": "pump",
+      "timestamp": 1061000,
+      "block": 520,
+      "txSigner": "NORMAL_BUYER_4444444444444444444444444444",
+      "tokenAmount": 5000000,
+      "solAmount": 0.17,
+      "price": 0.000000034,
+      "marketCapSol": 34.17,
+      "vSolInBondingCurve": 34.65
+    }
+  ]
+}

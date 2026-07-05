@@ -1,0 +1,66 @@
+{
+  "scenario": "Post-graduation buy from external pool (raydium) must NOT update current_mcap_usd",
+  "expect": {
+    "snapshotTriggers": ["migration", "usd_post_100k"],
+    "snapshotCount": 2,
+    "mcapNotCorruptedByExternalPool": true
+  },
+  "solPriceUsd": 150,
+  "events": [
+    {
+      "txType": "create",
+      "mint": "EXTERN_TOKEN_MINT_88888888888888888888888",
+      "pool": "pump",
+      "name": "External Pool Token",
+      "symbol": "XTRN",
+      "timestamp": 1000000,
+      "block": 900,
+      "price": 0.000000028,
+      "marketCapSol": 28,
+      "supply": 1000000000,
+      "decimals": 6,
+      "initialBuy": 0,
+      "solAmount": 0,
+      "mayhemMode": false,
+      "vSolInBondingCurve": 30,
+      "txSigner": "EXTERN_CREATOR_88888888888888888888888888"
+    },
+    {
+      "txType": "migrate",
+      "mint": "EXTERN_TOKEN_MINT_88888888888888888888888",
+      "pool": "pump-amm",
+      "timestamp": 1100000,
+      "block": 950,
+      "price": 0.00000046,
+      "marketCapSol": 460,
+      "supply": 1000000000,
+      "txSigner": "MIGRATION_BOT_88888888888888888888888888"
+    },
+    {
+      "txType": "buy",
+      "mint": "EXTERN_TOKEN_MINT_88888888888888888888888",
+      "pool": "pump-amm",
+      "timestamp": 1200000,
+      "block": 960,
+      "txSigner": "LEGIT_BUYER_8888888888888888888888888888",
+      "tokenAmount": 5000000,
+      "solAmount": 5.0,
+      "price": 0.000000667,
+      "marketCapSol": 667,
+      "vSolInBondingCurve": 90
+    },
+    {
+      "txType": "buy",
+      "mint": "EXTERN_TOKEN_MINT_88888888888888888888888",
+      "pool": "raydium",
+      "timestamp": 1250000,
+      "block": 965,
+      "txSigner": "RAYDIUM_BUYER_8888888888888888888888888",
+      "tokenAmount": 10000000,
+      "solAmount": 20.0,
+      "price": 9999.0,
+      "marketCapSol": 9999000,
+      "vSolInBondingCurve": 9999
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# placeholder — move your Next.js app (p1) into this directory
+# Expected structure after move:
+#   apps/web/app/
+#   apps/web/components/
+#   apps/web/package.json
+#   etc.
